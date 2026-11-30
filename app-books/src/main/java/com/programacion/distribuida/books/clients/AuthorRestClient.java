@@ -12,7 +12,8 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 //@RegisterRestClient(baseUri = "http://localhost:8070")
 //ProxyAutomatico
-@RegisterRestClient(configKey = "AuthorRestClient")
+//@RegisterRestClient(configKey = "AuthorRestClient")
+@RegisterRestClient(baseUri = "stork://app-authors")
 public interface AuthorRestClient {
 
     //@GET

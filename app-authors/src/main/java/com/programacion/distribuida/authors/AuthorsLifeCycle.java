@@ -56,7 +56,7 @@ public class AuthorsLifeCycle {
                     .setPort(appPort);
 
             client.registerService(serviceOptions )
-                    .onSuccess(it-> System.out.println("Service registered with Consul"+serviceId))
+                    .onSuccess(it-> System.out.println("Service registered with Consul: "+serviceId))
                     .onFailure(it-> System.out.println("Service registration failed: "+it.getMessage()));
 
         }catch (Exception ex){
@@ -72,12 +72,6 @@ public class AuthorsLifeCycle {
                     .setPort(consulPort);
 
             ConsulClient client = ConsulClient.create(vertx,options);
-
-            ServiceOptions serviceOptions = new ServiceOptions()
-                    .setName(appName)
-                    .setId(serviceId)
-                    .setAddress(ipAddress)
-                    .setPort(appPort);
 
             client.deregisterService(serviceId)
                     .onSuccess(it-> System.out.println("Service deregistered with Consul"+serviceId))
