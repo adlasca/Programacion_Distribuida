@@ -23,6 +23,7 @@ dependencies {
     //JPA
     implementation("io.quarkus:quarkus-hibernate-orm-panache")
     implementation("io.quarkus:quarkus-hibernate-orm")
+    implementation("io.quarkus:quarkus-jackson")
     implementation("io.quarkus:quarkus-jdbc-postgresql")
     //REST
     implementation("io.quarkus:quarkus-rest")
@@ -37,7 +38,8 @@ dependencies {
 
     //Load Balancer
     implementation("io.quarkus:quarkus-smallrye-stork")
-    implementation("io.smallrye.stork:stork-service-discovery-static-list")
+    //implementation("io.smallrye.stork:stork-service-discovery-static-list")
+    implementation("io.smallrye.stork:stork-service-discovery-consul")
 
 }
 

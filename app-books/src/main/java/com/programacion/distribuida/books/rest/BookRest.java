@@ -64,7 +64,7 @@ public class BookRest {
             });
         });
 
-        Service service = stork.getService("app-authors");
+        Service service = stork.getService("authors-api");
 
         List<ServiceInstance>instancias = service.getInstances().await().indefinitely();
 

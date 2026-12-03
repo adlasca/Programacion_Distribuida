@@ -1,0 +1,10 @@
+
+Ejecutar consul:
+./consul agent -dev (En la carpeta del consul)
+
+Ejecutar app Java en terminal:
+- java -Dquarkus.http.port=8072 -jar app-authors/build/quarkus-app/quarkus-run.jar
+
+Para matar un Servicio:
+- ps fax|grep 8072 (busca los servicios que usan el puerto 8072)
+- kill -9 28428  (Elimina el proceso con el id 28428)

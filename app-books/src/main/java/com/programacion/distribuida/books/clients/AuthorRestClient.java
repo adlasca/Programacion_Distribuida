@@ -13,7 +13,7 @@ import java.util.List;
 //@RegisterRestClient(baseUri = "http://localhost:8070")
 //ProxyAutomatico
 //@RegisterRestClient(configKey = "AuthorRestClient")
-@RegisterRestClient(baseUri = "stork://app-authors")
+@RegisterRestClient(baseUri = "stork://authors-api")
 public interface AuthorRestClient {
 
     //@GET
