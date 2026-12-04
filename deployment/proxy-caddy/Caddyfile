@@ -1,0 +1,26 @@
+{
+    auto_https off
+}
+#Balanceador estatico
+:9090 {
+    log {
+        output file cady-access.log
+        format console
+    }
+
+    handle_path /app-authors* {
+        reverse_proxy http://127.0.0.1:8070 http://127.0.0.1:8071 {
+            lb_policy round_robin
+            health_uri /ping
+            health_interval 5s
+        }
+    }
+
+    handle_path /app-books* {
+        reverse_proxy http://127.0.0.1:8080 {
+            lb_policy round_robin
+            health_uri /ping
+            health_interval 5s
+        }
+    }
+}

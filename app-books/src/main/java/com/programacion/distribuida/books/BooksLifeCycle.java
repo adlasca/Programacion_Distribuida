@@ -39,22 +39,21 @@ public class BooksLifeCycle {
     String ipAddress;
 
     @PostConstruct
-    public  void construct() throws UnknownHostException {
-        ipAddress= InetAddress.getLocalHost().getHostName();
-        serviceId = "%s-%s:%d".formatted(appName,ipAddress,appPort);
+    public void construct() throws UnknownHostException {
+        ipAddress = InetAddress.getLocalHost().getHostName();
+        serviceId = "%s-%s:%d".formatted(appName, ipAddress, appPort);
     }
 
-    public void init(@Observes StartupEvent event, Vertx vertx){
-
+    public void init(@Observes StartupEvent event, Vertx vertx) {
         try {
             ConsulClientOptions options = new ConsulClientOptions()
                     .setHost(consulHost)
                     .setPort(consulPort);
 
-            ConsulClient client = ConsulClient.create(vertx,options);
+            ConsulClient client = ConsulClient.create(vertx, options);
 
             //Control de fallos, verifica si la url esta bien
-            var checkUrl = "http://%s:%d/ping".formatted(ipAddress,appPort);
+            var checkUrl = "http://%s:%d/ping".formatted(ipAddress, appPort);
             var checkOptions = new CheckOptions()
                     .setHttp(checkUrl)
                     .setInterval("10s")
@@ -67,25 +66,22 @@ public class BooksLifeCycle {
                     .setPort(appPort)
                     .setCheckOptions(checkOptions);
 
-            client.registerService(serviceOptions )
-                    .onSuccess(it-> System.out.println("Service registered with Consul"+serviceId))
-                    .onFailure(it-> System.out.println("Service registration failed: "+it.getMessage()));
-
-        }catch (Exception ex){
-         ex.printStackTrace();
+            client.registerService(serviceOptions)
+                    .onSuccess(it -> System.out.println("Service registered with Consul" + serviceId))
+                    .onFailure(it -> System.out.println("Service registration failed: " + it.getMessage()));
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
     }
 
-    public void destroy(@Observes ShutdownEvent event, Vertx vertx){
+    public void destroy(@Observes ShutdownEvent event, Vertx vertx) {
         System.out.println("AuthorsLifeCycle.destroy() called");
         try {
             ConsulClientOptions options = new ConsulClientOptions()
                     .setHost(consulHost)
                     .setPort(consulPort);
 
-            ConsulClient client = ConsulClient.create(vertx,options);
-
-
+            ConsulClient client = ConsulClient.create(vertx, options);
 
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
@@ -94,10 +90,9 @@ public class BooksLifeCycle {
                     .setPort(appPort);
 
             client.deregisterService(serviceId)
-                    .onSuccess(it-> System.out.println("Service deregistered with Consul"+serviceId))
-                    .onFailure(it-> System.out.println("Service deregistration failed: "+it.getMessage()));
-
-        }catch (Exception ex){
+                    .onSuccess(it -> System.out.println("Service deregistered with Consul" + serviceId))
+                    .onFailure(it -> System.out.println("Service deregistration failed: " + it.getMessage()));
+        } catch (Exception ex) {
             ex.printStackTrace();
         }
     }
