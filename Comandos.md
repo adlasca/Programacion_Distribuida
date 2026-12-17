@@ -1,4 +1,4 @@
-**PROGRAMACIÓN DISTRIBUIDA**
+**PROGRAMACIÓN DISTRIBUIDA** 
 Ejecutar app Java en terminal:
 - java -Dquarkus.http.port=8072 -jar app-authors/build/quarkus-app/quarkus-run.jar
 
@@ -20,6 +20,12 @@ Caddy Linux:
 - ./caddy_linux_amd64 run --config Caddyfile (Ejecutar)
 - http://localhost:9090/app-books/books
 
-**Balanceador Dinámico**
-Traefik
+**Balanceador Dinámico Traefik**
+
 - ./traefik -api.insecure=true (Levantar servidor, se debe configurar en el archivo que no use el puerto 8080 para ejecutar sin sudo) 
+
+**CREAR IMAGEN DOCKER**
+- docker build -f src/main/docker/Dockerfile.jvm -t app-authors .
+- Donde -f es el archivo dockerfile, -t Un tag para reconocer la app, . es el directorio a descubrir
+- docker run --rm --name app-authors1 app-authors (--rm se elimine la imagen cuando acabe la ejecución)
+- docker compose up (Con -d se ejecuta en background)
