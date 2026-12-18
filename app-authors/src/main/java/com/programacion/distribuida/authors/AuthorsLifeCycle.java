@@ -15,6 +15,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.List;
 
 @ApplicationScoped
 public class AuthorsLifeCycle {
@@ -60,11 +61,19 @@ public class AuthorsLifeCycle {
                     .setInterval("10s")
                     .setDeregisterAfter("10s");
 
+            var tags = List.of(
+                    "traefik.enable=true",
+                    "traefik.http.routers.router-app-authors.rule=PathPrefix(`/app-authors`)",
+                    "traefik.http.routers.router-app-authors.middlewares=middleware-authors-stripprefix",
+                    "traefik.http.middlewares.middleware-authors-stripprefix.stripprefix.prefixes=/app-authors"
+                    );
+
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceId)
                     .setAddress(ipAddress)
                     .setPort(appPort)
+                    .setTags(tags)
                     .setCheckOptions(checkOptions);
 
             client.registerService(serviceOptions )
